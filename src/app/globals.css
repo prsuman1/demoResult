@@ -2,26 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 60 9% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 240 70% 60%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(79, 70, 229, 0.18);
+    color: #1e1b4b;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .surface {
+    @apply rounded-[12px] border border-black/[0.06] bg-card shadow-soft;
+  }
+
+  .surface-elevated {
+    @apply rounded-[12px] border border-black/[0.06] bg-card shadow-card;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-2.5 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  .pill-atlas {
+    @apply border-atlas/20 bg-atlas-soft text-atlas;
+  }
+
+  .pill-synth {
+    @apply border-synth/20 bg-synth-soft text-synth;
+  }
+
+  .pill-maven {
+    @apply border-maven/20 bg-maven-soft text-maven;
+  }
+
+  .pill-success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+
+  .pill-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-700;
+  }
+
+  .pill-danger {
+    @apply border-rose-200 bg-rose-50 text-rose-700;
+  }
+
+  .mono-tabular {
+    @apply font-mono tabular-nums;
+  }
+
+  .grid-bg {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.05) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.55) 0%,
+      rgba(15, 23, 42, 0.95) 50%,
+      rgba(15, 23, 42, 0.55) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2.4s linear infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.14);
+    border-radius: 4px;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
